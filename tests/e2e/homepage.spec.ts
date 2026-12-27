@@ -150,5 +150,5 @@ test('project status is explicit and unverified contact routes stay withheld', a
 
   const contact = page.locator('#contact');
   await expect(contact).toContainText('A public email address or profile has not yet been verified');
-  await expect(contact.locator('a, form')).toHaveCount(0);
+  await expect(contact.locator('a, button, form')).toHaveCount(0);
 });

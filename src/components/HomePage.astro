@@ -32,7 +32,7 @@ const content = homeContent;
           </ul>
         </div>
         <div class="portrait-frame" aria-hidden="true">
-          <div class="portrait-frame-top"><span>WEB WITH DAVE</span><span>01 / 04</span></div>
+          <div class="portrait-frame-top"><span>WEB WITH DAVE</span></div>
           <div class="portrait-frame-mark"><span></span><span></span><span></span></div>
           <p>{content.hero.portraitNote}</p>
         </div>
@@ -133,15 +133,12 @@ const content = homeContent;
       </section>
 
       <section id="contact" class="content-section contact-section" aria-labelledby="contact-title">
-        <div>
-          <SectionHeading
-            id="contact-title"
-            eyebrow={content.contact.eyebrow}
-            title={content.contact.title}
-            summary={content.contact.summary}
-          />
-        </div>
-        <p class="contact-status"><span aria-hidden="true">↗</span> Contact route pending verification</p>
+        <SectionHeading
+          id="contact-title"
+          eyebrow={content.contact.eyebrow}
+          title={content.contact.title}
+          summary={content.contact.summary}
+        />
       </section>
     </div>
   </main>
