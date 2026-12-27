@@ -1,0 +1,149 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import TechTag from './TechTag.astro';
+import { homeContent } from '../content/locales/en';
+
+const content = homeContent;
+---
+
+<SiteLayout title={content.metadata.title} description={content.metadata.description}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader content={content} />
+  <main id="main">
+    <div class="page-container">
+      <section id="top" class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">{content.hero.name} <span>—</span> {content.hero.role}</p>
+          <h1 id="hero-title">{content.hero.headline}</h1>
+          <p class="hero-summary">{content.hero.summary}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">
+              {content.hero.primaryAction}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" href="#workflow">{content.hero.secondaryAction}</a>
+          </div>
+          <ul class="proof-points" aria-label="Portfolio principles">
+            {content.hero.proofPoints.map((point) => <li><span aria-hidden="true">✓</span>{point}</li>)}
+          </ul>
+        </div>
+        <div class="portrait-frame" aria-hidden="true">
+          <div class="portrait-frame-top"><span>WEB WITH DAVE</span><span>01 / 04</span></div>
+          <div class="portrait-frame-mark"><span></span><span></span><span></span></div>
+          <p>{content.hero.portraitNote}</p>
+        </div>
+      </section>
+
+      <section id="workflow" class="content-section workflow-section" aria-labelledby="workflow-title">
+        <SectionHeading
+          id="workflow-title"
+          eyebrow={content.workflow.eyebrow}
+          title={content.workflow.title}
+          summary={content.workflow.summary}
+        />
+        <ol class="workflow-grid" aria-labelledby="workflow-title">
+          {content.workflow.steps.map((step, index) => (
+            <li class:list={['workflow-card', index === 4 && 'quality-gate']}>
+              <div class="workflow-card-meta">
+                <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+                {index === 4 && <span class="quality-label">{content.workflow.qualityGate}</span>}
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              {index === 4 && <span class="gate-rule">Human sign-off before release</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="expertise" class="content-section" aria-labelledby="expertise-title">
+        <SectionHeading
+          id="expertise-title"
+          eyebrow={content.expertise.eyebrow}
+          title={content.expertise.title}
+          summary={content.expertise.summary}
+        />
+        <div class="expertise-grid">
+          {content.expertise.groups.map((group, index) => (
+            <article class="expertise-card">
+              <span class="expertise-index">0{index + 1}</span>
+              <h3>{group.title}</h3>
+              <ul class="tag-list" aria-label={`${group.title} skills`}>
+                {group.items.map((item) => <li><TechTag label={item} /></li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" class="content-section" aria-labelledby="projects-title">
+        <SectionHeading
+          id="projects-title"
+          eyebrow={content.projects.eyebrow}
+          title={content.projects.title}
+          summary={content.projects.summary}
+        />
+        <div class="project-grid">
+          {content.projects.items.map((project) => <ProjectCard {...project} />)}
+        </div>
+        <p class="section-footnote">{content.projects.moreNote}</p>
+      </section>
+
+      <div class="credentials-grid">
+        <section id="experience" class="content-section credential-section" aria-labelledby="experience-title">
+          <SectionHeading
+            id="experience-title"
+            eyebrow={content.experience.eyebrow}
+            title={content.experience.title}
+            summary={content.experience.summary}
+          />
+          <div class="verification-note">
+            <span class="note-mark" aria-hidden="true">i</span>
+            <p>Specific roles, dates, organizations, and contributions will be added only after verification.</p>
+          </div>
+        </section>
+        <section id="education" class="content-section credential-section" aria-labelledby="education-title">
+          <SectionHeading
+            id="education-title"
+            eyebrow={content.education.eyebrow}
+            title={content.education.title}
+            summary={content.education.summary}
+          />
+          <div class="verification-note">
+            <span class="note-mark" aria-hidden="true">i</span>
+            <p>Unverified institutions, study status, and credential names are intentionally not listed.</p>
+          </div>
+        </section>
+      </div>
+
+      <section id="about" class="content-section about-section" aria-labelledby="about-title">
+        <div class="about-mark" aria-hidden="true"><span>W</span><span>D</span></div>
+        <div class="about-copy">
+          <SectionHeading
+            id="about-title"
+            eyebrow={content.about.eyebrow}
+            title={content.about.title}
+          />
+          {content.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </section>
+
+      <section id="contact" class="content-section contact-section" aria-labelledby="contact-title">
+        <div>
+          <SectionHeading
+            id="contact-title"
+            eyebrow={content.contact.eyebrow}
+            title={content.contact.title}
+            summary={content.contact.summary}
+          />
+        </div>
+        <p class="contact-status"><span aria-hidden="true">↗</span> Contact route pending verification</p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter content={content} />
+</SiteLayout>

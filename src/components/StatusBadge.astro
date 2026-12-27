@@ -1,0 +1,12 @@
+---
+interface Props {
+  status: 'Completed' | 'In Development';
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={['status-badge', status === 'Completed' ? 'is-completed' : 'is-in-development']}>
+  <span class="status-dot" aria-hidden="true"></span>
+  {status}
+</span>

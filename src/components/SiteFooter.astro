@@ -1,0 +1,19 @@
+---
+import type { HomeContent } from '../i18n/types';
+
+interface Props {
+  content: HomeContent;
+}
+
+const { content } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="page-container footer-inner">
+    <div>
+      <a class="wordmark" href="#top">Web <span>With Dave</span></a>
+      <p>{content.hero.name} · {content.footer.role}</p>
+    </div>
+    <p>{content.footer.note}</p>
+  </div>
+</footer>

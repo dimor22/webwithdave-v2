@@ -1,0 +1,61 @@
+---
+import type { HomeContent } from '../i18n/types';
+
+interface Props {
+  content: HomeContent;
+}
+
+const { content } = Astro.props;
+const links = [
+  { href: '#workflow', label: content.navigation.workflow },
+  { href: '#projects', label: content.navigation.projects },
+  { href: '#experience', label: content.navigation.experience },
+  { href: '#about', label: content.navigation.about },
+  { href: '#contact', label: content.navigation.contact },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner page-container">
+    <a class="wordmark" href="#top" aria-label="Web With Dave, home">Web <span>With Dave</span></a>
+    <nav class="desktop-navigation" aria-label="Primary navigation">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <div class="header-controls">
+      <button
+        class="icon-button theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <span class="theme-label">Theme</span>
+      </button>
+      <button
+        class="icon-button menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-controls="mobile-navigation"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+</header>

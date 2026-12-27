@@ -1,0 +1,25 @@
+---
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  name: string;
+  status: 'Completed' | 'In Development';
+  summary?: string;
+  tags?: string[];
+}
+
+const { name, status, summary, tags = [] } = Astro.props;
+---
+
+<article class="project-card">
+  <div class="project-card-heading">
+    <h3>{name}</h3>
+    <StatusBadge status={status} />
+  </div>
+  {summary && <p>{summary}</p>}
+  {tags.length > 0 && (
+    <ul class="tag-list project-tags" aria-label={`${name} technologies`}>
+      {tags.map((tag) => <li><span class="tech-tag">{tag}</span></li>)}
+    </ul>
+  )}
+</article>
