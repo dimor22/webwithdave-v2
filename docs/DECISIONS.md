@@ -1,0 +1,15 @@
+# Decision log
+
+Maintain a concise record of material decisions, including rationale, approval state and source. Add a row only for choices that affect architecture, scope, UX, operational risk or release; minor edits need no decision record. Supersede rather than silently erase older decisions.
+
+| ID | Decision | Rationale | State / evidence |
+|---|---|---|---|
+| D01 | Single-page static Astro + TypeScript + Tailwind | Fast content-driven MVP without CMS/backend complexity | Approved; PROJECT_BRIEF and IMPLEMENTATION_PLAN |
+| D02 | Mobile-first, 320px+; shared dark/light design tokens | Smartphone experience and consistent themes | Approved; DESIGN |
+| D03 | English at /; Spanish later at /es/ | Recruiter-facing launch and reusable localized content | Approved; PROJECT_BRIEF |
+| D04 | Use the four approved English-first Stitch screens; earlier Spanish screens are references | Preserve approved visual direction | Approved; exact references in DESIGN |
+| D05 | Milestone 1 release first; expanded tests, CI and deeper evidence later | Manage time without sacrificing launch-critical quality | Approved; IMPLEMENTATION_PLAN |
+| D06 | Preserve existing WordPress through staging and rollback | Protect live site and avoid irreversible changes | Required; RELEASE_CHECKLIST |
+| D07 | Repository-local agent instructions, skills and rolling status | Reduce repeated prompts and preserve reusable context | Proposed on review branch; pending merge |
+
+For new decisions record the alternatives when relevant, who approved, date or reference, and consequences. Do not mark a proposal approved merely because it is implemented.
