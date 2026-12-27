@@ -6,6 +6,8 @@ export interface HomeContent {
     description: string;
   };
   navigation: {
+    theme: string;
+    darkTheme: string;
     workflow: string;
     projects: string;
     experience: string;
@@ -50,12 +52,12 @@ export interface HomeContent {
   experience: {
     eyebrow: string;
     title: string;
-    summary: string;
+    items: Array<{ employer: string; role: string; dates: string; contribution: string }>;
   };
   education: {
     eyebrow: string;
     title: string;
-    summary: string;
+    items: Array<{ name: string; institution?: string; status: string }>;
   };
   about: {
     eyebrow: string;
@@ -66,6 +68,8 @@ export interface HomeContent {
     eyebrow: string;
     title: string;
     summary: string;
+    action: string;
+    email: string;
   };
   footer: {
     role: string;

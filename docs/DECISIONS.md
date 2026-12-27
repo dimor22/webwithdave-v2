@@ -11,5 +11,7 @@ Maintain a concise record of material decisions, including rationale, approval s
 | D05 | Milestone 1 release first; expanded tests, CI and deeper evidence later | Manage time without sacrificing launch-critical quality | Approved; IMPLEMENTATION_PLAN |
 | D06 | Preserve existing WordPress through staging and rollback | Protect live site and avoid irreversible changes | Required; RELEASE_CHECKLIST |
 | D07 | Repository-local agent instructions, skills and rolling status | Reduce repeated prompts and preserve reusable context | Proposed on review branch; pending merge |
+| D08 | Email only for launch, with a visible address and direct mail links | David chose email over social profiles or a form. | Approved by David during H-04 remediation |
+| D09 | Show five roles and four education and certification entries | David confirmed the matching developer résumé entries. Distinguish expected and ongoing studies from awarded credentials. Exclude phone, PDFs and private client details. | Approved by David during H-05 remediation |
 
 For new decisions record the alternatives when relevant, who approved, date or reference, and consequences. Do not mark a proposal approved merely because it is implemented.

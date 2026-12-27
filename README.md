@@ -3,7 +3,7 @@
 An English-first, mobile-first developer portfolio for David Lopez Gamez, built as an Astro static site.
 
 - **Live site:** https://webwithdave.com/ (still the existing WordPress site; this project has not been deployed)
-- **Status:** Milestone 1 implementation complete locally; release is blocked on verified public contact details and host/release preflight.
+- **Status:** Milestone 1 fixes verified locally. Hosting and release preflight remain open. See [project status](docs/STATUS.md).
 - **Stack:** Astro, TypeScript, Tailwind CSS, Playwright
 - **Author:** David Lopez Gamez
 
@@ -38,9 +38,9 @@ npm run test:e2e
 
 ## Factual and release gates
 
-Project cards use only supplied project names and statuses; stack tags appear only for this portfolio's verified implementation. Unverified career, education, contact, profile, and project-detail claims are omitted. No public portrait or project screenshots were supplied, so none are fabricated. The contact section has no link or form until a real public endpoint is confirmed.
+Project cards use only supplied project names and statuses; stack tags appear only for this portfolio's verified implementation. Unverified career, education, contact, profile, and project-detail claims are omitted. No public portrait or project screenshots were supplied, so none are fabricated. David approved the résumé entries and an email-only contact path. Both contact links open a mail client. No phone number, résumé file or form is included.
 
-No production deployment, DNS change, WordPress modification, or backup/rollback verification has been performed. The live WordPress site remains untouched. Do not treat the current build as release-ready until contact details, public biography/education facts, canonical host, hosting access, and rollback preflight are verified.
+No production deployment, DNS change, WordPress modification, or backup/rollback verification has been performed. The live WordPress site remains untouched. Do not treat the current build as release-ready until canonical host, hosting access, and rollback preflight are verified.
 
 ## Project documentation
 

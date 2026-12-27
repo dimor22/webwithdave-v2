@@ -25,7 +25,7 @@ const content = homeContent;
               {content.hero.primaryAction}
               <span aria-hidden="true">↗</span>
             </a>
-            <a class="button button-secondary" href="#workflow">{content.hero.secondaryAction}</a>
+            <a class="button button-secondary" href="#contact">{content.hero.secondaryAction}</a>
           </div>
           <ul class="proof-points" aria-label="Portfolio principles">
             {content.hero.proofPoints.map((point) => <li><span aria-hidden="true">✓</span>{point}</li>)}
@@ -99,24 +99,35 @@ const content = homeContent;
             id="experience-title"
             eyebrow={content.experience.eyebrow}
             title={content.experience.title}
-            summary={content.experience.summary}
           />
-          <div class="verification-note">
-            <span class="note-mark" aria-hidden="true">i</span>
-            <p>Specific roles, dates, organizations, and contributions will be added only after verification.</p>
-          </div>
+          <ol class="experience-list">
+            {content.experience.items.map((job) => (
+              <li>
+                <div class="position-heading">
+                  <h3>{job.employer}</h3>
+                  <span>{job.dates}</span>
+                </div>
+                <p class="credential-detail">{job.role}</p>
+                <p>{job.contribution}</p>
+              </li>
+            ))}
+          </ol>
         </section>
         <section id="education" class="content-section credential-section" aria-labelledby="education-title">
           <SectionHeading
             id="education-title"
             eyebrow={content.education.eyebrow}
             title={content.education.title}
-            summary={content.education.summary}
           />
-          <div class="verification-note">
-            <span class="note-mark" aria-hidden="true">i</span>
-            <p>Unverified institutions, study status, and credential names are intentionally not listed.</p>
-          </div>
+          <ul class="education-list">
+            {content.education.items.map((credential) => (
+              <li>
+                <h3>{credential.name}</h3>
+                {credential.institution && <p>{credential.institution}</p>}
+                <p class="credential-detail">{credential.status}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
 
@@ -133,12 +144,19 @@ const content = homeContent;
       </section>
 
       <section id="contact" class="content-section contact-section" aria-labelledby="contact-title">
-        <SectionHeading
-          id="contact-title"
-          eyebrow={content.contact.eyebrow}
-          title={content.contact.title}
-          summary={content.contact.summary}
-        />
+        <div class="contact-panel">
+          <SectionHeading
+            id="contact-title"
+            eyebrow={content.contact.eyebrow}
+            title={content.contact.title}
+            summary={content.contact.summary}
+          />
+          <a class="button button-primary" href={`mailto:${content.contact.email}`}>
+            {content.contact.action}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-email" href={`mailto:${content.contact.email}`}>{content.contact.email}</a>
+        </div>
       </section>
     </div>
   </main>

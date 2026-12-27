@@ -5,7 +5,6 @@ function updateThemeButton(theme: 'light' | 'dark') {
   if (!themeButton) return;
 
   const isDark = theme === 'dark';
-  themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
   themeButton.setAttribute('aria-pressed', String(isDark));
   themeButton.dataset.currentTheme = theme;
 }

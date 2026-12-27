@@ -22,7 +22,7 @@ The existing site describes general web development services and experience. The
 
 ## Solution
 
-An English-first Astro static implementation now uses shared light/dark tokens, a centralized typed content module, responsive sections, an AI-assisted engineering workflow with a human review gate, project status badges, and accessible navigation. Unverified biography and education details are omitted. No public contact route is shown because no endpoint has been verified.
+An English-first Astro static implementation now uses shared light/dark tokens, a centralized typed content module, responsive sections, an AI-assisted engineering workflow with a human review gate, project status badges, and accessible navigation. The local build includes five approved roles, four education and certification entries, and a direct email contact link. See the [QA report](QA_REPORT.md) for current checks and historical local evidence.
 
 The local build and essential Playwright checks are recorded in [AI_WORKFLOW.md](AI_WORKFLOW.md). The implementation has not been deployed; production WordPress and DNS remain untouched.
 
@@ -53,4 +53,4 @@ Lighthouse lab results vary by environment and are not real-user field data. Acc
 
 ## Outcome and lessons
 
-Implementation and local validation are complete, but no deployment, contact submission, screenshots archived as release evidence, or performance measurement has occurred. No performance, accessibility-score, or conversion improvement is claimed. Record release evidence and any later measurements only after they are actually collected; see [AI_WORKFLOW.md](AI_WORKFLOW.md) for the current checks and blockers.
+Local preview measurements predate the content updates. Production deployment, matched before/after measurements and email delivery remain unverified. No performance, accessibility-score, or conversion improvement is claimed. Record release evidence and any later measurements only after they are actually collected; see [AI_WORKFLOW.md](AI_WORKFLOW.md) for the current checks and blockers.

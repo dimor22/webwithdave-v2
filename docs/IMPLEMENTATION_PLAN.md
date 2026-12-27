@@ -1,6 +1,6 @@
 # Web With Dave 2.0 — Implementation Plan
 
-**Status:** Architecture approved; two-milestone plan revised for the launch objective. Milestone 1 is implemented and locally validated; release preflight remains blocked on missing facts and access.
+**Status:** Architecture approved; two-milestone plan revised for the launch objective. Milestone 1 is implemented and locally validated; David approved the public résumé entries and email-only contact route. See [STATUS.md](STATUS.md) for outstanding release checks.
 **Original architecture-planning scope:** Documentation and read-only repository/design inspection only; no application implementation had been performed at that time. The current M1 implementation status is recorded below and in [AI_WORKFLOW.md](AI_WORKFLOW.md).
 
 ## Architecture overview
@@ -210,7 +210,9 @@ Use Astro's built-in i18n—no i18n package. Do not add a UI component library, 
 - **Hosting permissions:** CI needs read-only repository access. A future deploy job requires separate explicit approval and limited deployment credentials; no such job is planned here.
 - **WordPress:** Keep production WordPress installation, database, backups, and recoverability intact. No migrations, plugin/theme changes, deletes, or DNS changes are authorized by this plan.
 
-## Risks and outstanding decisions
+## Original risks and decisions at planning time
+
+The current disposition of content and contact decisions is recorded in [DECISIONS.md](DECISIONS.md).
 
 1. **Unverified biography:** Current docs do not provide confirmed job titles/dates/contributions, institution names, Social Media Marketing study status/details, or the exact Google Analytics credential title. Communications studies are described as in progress; verify institution and current status before publishing. Obtain evidence before publishing; do not infer.
 2. **Contact routes:** Public email/LinkedIn/GitHub URLs are not in repository docs. Confirm what can be published. If no real route is supplied, block release or agree on another functional path; never leave a fake/inert CTA.
@@ -240,5 +242,5 @@ The Developer handoff is for **Milestone 1 only** unless David separately approv
 7. Do not change production WordPress, DNS, run migrations, commit/push application code, or deploy without the separately required explicit approval. Production release and WordPress cutover require a verified backup and rollback plan.
 8. Leave Milestone 2 enhancements deferred until the MVP is launched and its evidence reviewed.
 
-**Implementation gate:** The architecture and design are approved, and this handoff defines Milestone 1 scope for the Developer. Milestone 1 code and local checks are complete, but the site is not release-ready until verified public contact/career/education content and host/backup/rollback preflight are supplied. Production deployment, WordPress/DNS changes, and Milestone 2 work require their applicable explicit authorization.
+**Implementation gate:** The architecture and design are approved, and this handoff defines Milestone 1 scope for the Developer. Milestone 1 code and local checks are complete, but the site is not release-ready until host/backup/rollback preflight and final review are complete. Production deployment, WordPress/DNS changes, and Milestone 2 work require their applicable explicit authorization.
 

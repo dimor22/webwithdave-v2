@@ -110,7 +110,10 @@ test('theme follows the system until a visitor saves an explicit choice', async 
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  const theme = page.getByRole('button', { name: 'Theme: dark mode', exact: true });
+  await expect(theme).toHaveAttribute('aria-pressed', 'false');
+  await theme.press('Space');
+  await expect(theme).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme-preference', 'dark');
   await expect(page).toHaveURL('/');
@@ -118,6 +121,7 @@ test('theme follows the system until a visitor saves an explicit choice', async 
   await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
 
   await page.reload();
+  await expect(theme).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -137,7 +141,7 @@ test('keyboard focus and reduced-motion preference remain supported', async ({ p
   expect(Number.parseFloat(transitionDuration)).toBeLessThanOrEqual(0.00001);
 });
 
-test('project status is explicit and unverified contact routes stay withheld', async ({ page }) => {
+test('project status is explicit', async ({ page }) => {
   await page.goto('/');
 
   await expect(page.getByRole('article').filter({ hasText: 'Versalo' })).toContainText('Completed');
@@ -147,8 +151,92 @@ test('project status is explicit and unverified contact routes stay withheld', a
   await expect(page.getByRole('article').filter({ hasText: 'Daily Stars' })).toContainText(
     'In Development',
   );
-
-  const contact = page.locator('#contact');
-  await expect(contact).toContainText('A public email address or profile has not yet been verified');
-  await expect(contact.locator('a, button, form')).toHaveCount(0);
 });
+
+test('the hero leads to the approved email without a form or social links', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Let’s connect' }).click();
+    await expect(page).toHaveURL(/#contact$/);
+    const contact = page.locator('#contact');
+    const email = 'dimor22@gmail.com';
+    await expect(contact.getByRole('link')).toHaveCount(2);
+    for (const name of ['Let’s talk', email]) {
+      const link = contact.getByRole('link', { name, exact: true });
+      await expect(link).toBeInViewport();
+      await expect(link).toHaveAttribute('href', `mailto:${email}`);
+    }
+    await expect(contact.locator('form')).toHaveCount(0);
+  }
+});
+
+test('work history and education distinguish current, expected and completed entries', async ({ page }) => {
+  await page.goto('/');
+  const jobs = page.locator('#experience li');
+  await expect(jobs.locator('h3')).toHaveText([
+    'LujoNetwork', 'Limble', 'Streamline Media', 'Ataama', 'Ekko Media',
+  ]);
+  await expect(jobs.locator('.position-heading span')).toHaveText([
+    'May 2026 – Present', 'Nov 2021 – Jan 2025', 'Nov 2019 – Oct 2021',
+    'May 2017 – Apr 2019', 'Aug 2016 – Jan 2017',
+  ]);
+  const credentials = page.locator('#education li');
+  await expect(credentials).toHaveCount(4);
+  for (const [name, status] of [
+    ['Bachelor’s degree in Communication', 'In progress'],
+    ['Social Media Marketing Certificate', 'Expected February 2027'],
+    ['Google Analytics Certification (GA4)', 'Earned December 4, 2026'],
+    ['Associate of Applied Science', 'Completed 2015'],
+  ]) {
+    await expect(credentials.filter({ hasText: name })).toContainText(status);
+  }
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`enlarged header controls and menu fit in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+      await page.evaluate(async () => {
+        document.documentElement.style.fontSize = '200%';
+        await document.fonts.ready;
+      });
+
+      await expect(page.locator('[data-theme-toggle]')).toBeInViewport({ ratio: 1 });
+      if (viewport.width < 1024) {
+        const menu = page.locator('[data-menu-toggle]');
+        await expect(menu).toBeInViewport({ ratio: 1 });
+        await menu.click();
+        const contact = page.locator('#mobile-navigation a[href="#contact"]');
+        await contact.scrollIntoViewIfNeeded();
+        await expect(contact).toBeInViewport({ ratio: 1 });
+        await page.keyboard.press('Escape');
+        await expect(menu).toBeFocused();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
+    }
+  });
+
+  test(`enlarged tablet hero keeps words readable in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/');
+    await page.evaluate(async () => {
+      document.documentElement.style.fontSize = '200%';
+      await document.fonts.ready;
+    });
+    const actions = page.locator('.hero-actions a');
+    await expect(actions).toHaveCount(2);
+    for (const action of await actions.all()) {
+      const lines = await action.evaluate((link) => {
+        const style = getComputedStyle(link);
+        const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        return Math.round((link.clientHeight - padding) / parseFloat(style.lineHeight));
+      });
+      expect(lines).toBeLessThanOrEqual(2);
+    }
+  });
+}

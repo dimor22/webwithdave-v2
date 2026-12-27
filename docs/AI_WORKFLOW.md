@@ -45,3 +45,23 @@ The approved architecture and revised two-milestone sequence are documented in [
 - Do not claim a build, type-check, Playwright test, accessibility audit, Lighthouse score, performance improvement, contact submission, or deployment unless it was actually run and recorded.
 - Do not publish unverified employment dates/titles/contributions, credential names, metrics, testimonials, contact URLs, private client details, or fabricated assets.
 - Keep deployment and any action affecting the existing WordPress site behind explicit approval; preserve backups and rollback options.
+
+## QA recovery — December 26, 2026
+
+Codex used `project-resume` to reconcile the local implementation with the merged workflow documents. The [checkpoint](STATUS.md) records the comparison and release gates. No application changes were made during recovery.
+
+The repository marker showed a failed run with no failed test IDs. In an isolated copy, `npm run test:e2e` exited 1 during preview startup. After verifying that the preview on port 14322 served the built homepage, `npm run test:e2e -- --config recovery.config.ts` exited 0 with all seven tests passing. The temporary configuration changed the port and allowed reuse of the running preview. Additional Chromium and axe checks identified mobile text resizing and theme labeling issues.
+
+Recovered Lighthouse 13.8.0 mobile and desktop JSON reports in `/private/tmp/wwd.3Gurda/` measured localhost only. Both scored 100 performance, 100 accessibility, 96 best practices and 100 SEO. Fresh 390px and 1440px captures in both themes remain in `/private/tmp/wwd-recovery.jDDaZC/`. These temporary files need review before publication. No legacy comparison or production performance claim is supported.
+
+## Audit-only review — December 26, 2026
+
+Codex applied `project-qa` to the unchanged build at `a5bde72`. Reused successful CI and prior measurements. Focused Chromium, keyboard, axe, contrast and layout checks uncovered a tablet hero failure missed by page-width assertions. Reviewed and copied the local evidence from temporary storage into the repository. The [QA report](QA_REPORT.md) records limitations and proposed corrective scope. David's approval is pending. No application changes or external publication.
+
+## Approved accessibility remediation
+
+David approved H-01 through H-03 and regression coverage. Codex used `project-develop` to reproduce the failures, allow the header and tablet hero to reflow, and give the theme toggle a localized stable name with a separate pressed state. The [QA report](QA_REPORT.md) records the local checks and reviewed retest captures. No public content, deployment or CI configuration changes were made.
+
+## Public content and contact remediation
+
+Codex used `project-develop` to compare the developer résumé entries and implement David's explicit email-only and publication choices. The contact and employment tests now verify the approved destinations, roles, dates and credential statuses. No résumé files or phone numbers were added. The [QA report](QA_REPORT.md) records local results and limits.

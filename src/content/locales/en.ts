@@ -7,6 +7,8 @@ export const homeContent: HomeContent = {
       'A developer portfolio featuring selected projects, technical strengths, and a human-reviewed AI-assisted engineering workflow.',
   },
   navigation: {
+    theme: 'Theme',
+    darkTheme: 'Theme: dark mode',
     workflow: 'AI & Engineering',
     projects: 'Projects',
     experience: 'Experience',
@@ -20,7 +22,7 @@ export const homeContent: HomeContent = {
     summary:
       'AI can accelerate the work. Clear engineering decisions, human review, and testing keep the result grounded.',
     primaryAction: 'Explore selected work',
-    secondaryAction: 'See the workflow',
+    secondaryAction: 'Let’s connect',
     proofPoints: ['English-first portfolio', 'Human review & QA'],
     portraitNote: 'Portrait intentionally omitted',
   },
@@ -107,13 +109,64 @@ export const homeContent: HomeContent = {
   },
   experience: {
     eyebrow: 'Professional experience',
-    title: 'Professional details, presented accurately.',
-    summary: 'Details are added only when they can be confirmed against a reliable source.',
+    title: 'Where I’ve worked.',
+    items: [
+      {
+        employer: 'LujoNetwork',
+        role: 'Full Stack Web Developer',
+        dates: 'May 2026 – Present',
+        contribution: 'I build and maintain features for a music distribution platform with Laravel and Livewire.',
+      },
+      {
+        employer: 'Limble',
+        role: 'Full Stack Web Developer',
+        dates: 'Nov 2021 – Jan 2025',
+        contribution: 'I worked with designers to build responsive landing pages for marketing campaigns.',
+      },
+      {
+        employer: 'Streamline Media',
+        role: 'Web Developer',
+        dates: 'Nov 2019 – Oct 2021',
+        contribution: 'I built responsive websites and refactored legacy PHP and JavaScript code.',
+      },
+      {
+        employer: 'Ataama',
+        role: 'Web Developer / WordPress Developer',
+        dates: 'May 2017 – Apr 2019',
+        contribution: 'I customized WordPress themes and plugins and worked on performance and technical SEO.',
+      },
+      {
+        employer: 'Ekko Media',
+        role: 'Web Developer',
+        dates: 'Aug 2016 – Jan 2017',
+        contribution: 'I developed and maintained websites and applications using WordPress, Laravel and MySQL.',
+      },
+    ],
   },
   education: {
     eyebrow: 'Education & certifications',
-    title: 'Learning and credentials.',
-    summary: 'Institutions, study status, and credentials are listed only after verification.',
+    title: 'Continuous learning.',
+    items: [
+      {
+        name: 'Bachelor’s degree in Communication',
+        institution: 'BYU-Pathway Worldwide / Ensign College',
+        status: 'In progress',
+      },
+      {
+        name: 'Social Media Marketing Certificate',
+        institution: 'Ensign College',
+        status: 'Expected February 2027',
+      },
+      {
+        name: 'Google Analytics Certification (GA4)',
+        status: 'Earned December 4, 2026',
+      },
+      {
+        name: 'Associate of Applied Science (AAS), Web Development',
+        institution: 'Truckee Meadows Community College',
+        status: 'Completed 2015',
+      },
+    ],
   },
   about: {
     eyebrow: 'About',
@@ -125,9 +178,10 @@ export const homeContent: HomeContent = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'A clear path to connect matters.',
-    summary:
-      'A public email address or profile has not yet been verified, so no contact link or form is shown.',
+    title: 'Ready to build something reliable?',
+    summary: 'Tell me about the role or project you have in mind and what you’d like to build.',
+    action: 'Let’s talk',
+    email: 'dimor22@gmail.com',
   },
   footer: {
     role: 'Full-stack developer',
