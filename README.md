@@ -1,30 +1,52 @@
 # Web With Dave 2.0
 
-A redesign of David Lopez's personal developer portfolio, built to demonstrate experienced full-stack engineering and responsible AI-assisted delivery.
+An English-first, mobile-first developer portfolio for David Lopez Gamez, built as an Astro static site.
 
-- **Live site:** https://webwithdave.com/ (currently the legacy site until the release is deployed)
-- **Project status:** Planned MVP
-- **Target stack:** Astro, TypeScript, Tailwind CSS
-- **Timebox:** approximately 3 hours for a focused first release; actual duration will be logged.
+- **Live site:** https://webwithdave.com/ (still the existing WordPress site; this project has not been deployed)
+- **Status:** Milestone 1 implementation complete locally; release is blocked on verified public contact details and host/release preflight.
+- **Stack:** Astro, TypeScript, Tailwind CSS, Playwright
 - **Author:** David Lopez Gamez
 
-## Why rebuild?
+## Development setup
 
-The existing WordPress site describes skills, career history, education, services and personal background. The redesign will emphasize professional outcomes, selected work, AI-assisted development practices, responsive design, and a clear contact path for recruiters and clients.
+Use the Node version pinned in `.nvmrc` (Node 22.24.0) and npm:
 
-## Documentation
+```sh
+npm ci
+npm run dev
+```
 
-- [Project scope and acceptance criteria](docs/PROJECT_BRIEF.md)
-- [Before/after audit and evidence](docs/CASE_STUDY.md)
-- [AI-assisted development log](docs/AI_WORKFLOW.md)
-- [Baseline capture and release checklist](docs/RELEASE_CHECKLIST.md)
+The static output, Astro/TypeScript diagnostics, and browser smoke tests use:
 
-## Development
+```sh
+npm run check
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
-This documentation starter does not yet include an Astro application. Scaffold the application before adding implementation commands to this README. Do not publish credentials, private client source code, analytics IDs that are intended to be private, or non-public project assets.
+`npm run test:e2e` starts Astro Preview on `127.0.0.1:4322` and tests the existing `dist/` output, so build first. GitHub Actions performs `npm ci`, installs Chromium, then runs diagnostics, build, and the same tests in one job.
 
-Once the application exists, document the exact Node version, dependencies, local setup, checks, and build commands that were actually verified.
+## Architecture
 
-## Results
+- Astro renders the English homepage at `/` as static HTML. There is no client UI framework, database, CMS, contact form backend, or deployment automation.
+- Tailwind CSS 4 is integrated through Vite. Semantic CSS variables provide the approved light and dark color tokens.
+- `src/content/locales/en.ts` holds the typed English content separately from Astro components. Astro i18n registers `en` as the default and `es` as a planned locale; no Spanish page, translation, or selector is published.
+- Small TypeScript modules support a system-default, persistent theme toggle and an accessible responsive menu.
+- The approved Space Grotesk, Inter, and JetBrains Mono Latin WOFF2 fonts are self-hosted under `public/fonts/`, with their OFL license files.
+- `PUBLIC_SITE_URL` is intentionally unset until the canonical static host is confirmed. Supplying a verified HTTPS URL adds canonical metadata and the Astro sitemap. No `robots.txt` or sitemap URL is emitted before that decision.
 
-The before/after comparison is in progress. No performance, accessibility, SEO or conversion improvement is claimed until it is measured. In-progress work is explicitly labeled.
+## Factual and release gates
+
+Project cards use only supplied project names and statuses; stack tags appear only for this portfolio's verified implementation. Unverified career, education, contact, profile, and project-detail claims are omitted. No public portrait or project screenshots were supplied, so none are fabricated. The contact section has no link or form until a real public endpoint is confirmed.
+
+No production deployment, DNS change, WordPress modification, or backup/rollback verification has been performed. The live WordPress site remains untouched. Do not treat the current build as release-ready until contact details, public biography/education facts, canonical host, hosting access, and rollback preflight are verified.
+
+## Project documentation
+
+- [Project brief](docs/PROJECT_BRIEF.md)
+- [Approved designs](docs/DESIGN.md)
+- [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
+- [AI-assisted work log](docs/AI_WORKFLOW.md)
+- [Baseline and case study](docs/CASE_STUDY.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)

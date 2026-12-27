@@ -1,7 +1,7 @@
 # Web With Dave 2.0 — Implementation Plan
 
-**Status:** Architecture approved; two-milestone plan revised for the launch objective. Application implementation has not started.  
-**Planning scope:** Documentation and read-only repository/design inspection only. No application code, dependency changes, deployment, or production WordPress changes have been made.
+**Status:** Architecture approved; two-milestone plan revised for the launch objective. Milestone 1 is implemented and locally validated; release preflight remains blocked on missing facts and access.
+**Original architecture-planning scope:** Documentation and read-only repository/design inspection only; no application implementation had been performed at that time. The current M1 implementation status is recorded below and in [AI_WORKFLOW.md](AI_WORKFLOW.md).
 
 ## Architecture overview
 
@@ -240,5 +240,5 @@ The Developer handoff is for **Milestone 1 only** unless David separately approv
 7. Do not change production WordPress, DNS, run migrations, commit/push application code, or deploy without the separately required explicit approval. Production release and WordPress cutover require a verified backup and rollback plan.
 8. Leave Milestone 2 enhancements deferred until the MVP is launched and its evidence reviewed.
 
-**Implementation gate:** The architecture and design are approved, and this handoff defines Milestone 1 scope for the Developer. Application implementation has not started. Production deployment, WordPress/DNS changes, and Milestone 2 work require their applicable explicit authorization.
+**Implementation gate:** The architecture and design are approved, and this handoff defines Milestone 1 scope for the Developer. Milestone 1 code and local checks are complete, but the site is not release-ready until verified public contact/career/education content and host/backup/rollback preflight are supplied. Production deployment, WordPress/DNS changes, and Milestone 2 work require their applicable explicit authorization.
 

@@ -8,19 +8,20 @@ The purpose of this log is to demonstrate an intentional, verifiable process—n
 |---|---|---|
 | Architect | Scope, architecture, requirements, risks | Review and approve the implementation plan before coding |
 | Designer | Stitch concept and shared dark/light design system | David approved the four English-first MVP screens |
-| Developer | Astro components, themes, tests | Not started; inspect changes, run checks, validate behavior |
-| Reviewer | QA, accessibility, SEO, performance | Not started; inspect evidence and verify fixes |
+| Developer | Astro components, themes, content, and essential tests | Implemented the M1 application and ran local checks; final human content/release review remains pending |
+| Reviewer | QA, accessibility, SEO, performance | Independent review, assistive-technology testing, Lighthouse, and post-deploy verification remain pending |
 
 ## Decision log
 
 | Decision | Rationale | Status |
 |---|---|---|
 | Single-page MVP | Timeboxed recruiter-facing release | Approved scope |
-| Astro static output, TypeScript, Tailwind CSS | Content-led site with low runtime/backend complexity | Required by project brief; implementation pending |
+| Astro static output, TypeScript, Tailwind CSS | Content-led site with low runtime/backend complexity | Implemented for M1; static output contains no server runtime |
 | English at `/`, Spanish later at `/es/` | Launch language and future localization plan | Approved requirement; Spanish translation not in MVP |
-| Shared light/dark theme tokens | Consistent components and user theme preference | Approved requirement; implementation pending |
+| Shared light/dark theme tokens | Consistent components and user theme preference | Implemented with system default, saved preference, and an early theme bootstrap |
 | Clearly marked project status and factual safeguards | Accuracy and credibility | Approved requirement |
 | Preserve production WordPress during build/staging | Protect live site and provide rollback | Required; no production changes made |
+| Omit unverified copy and contact routes | Avoid fabricated public claims or dead links | No verified email/profile, career/education source, canonical host, hosting access, or rollback evidence was supplied; release remains blocked |
 
 ## Work log
 
@@ -29,12 +30,15 @@ The purpose of this log is to demonstrate an intentional, verifiable process—n
 | Planning and baseline | 2026-12-26 | Repository documentation and browser baseline recorded in `CASE_STUDY.md` | Read project scope and qualitative legacy-site observations | Performance, indexing, and conversion metrics remain unverified |
 | Design | 2026-12-26 | Google Stitch MCP V2 | Created and updated shared design system in project `11096062695745982591`; generated English-first mobile/desktop dark/light MVP screens. Earlier Spanish-first concepts remain preserved as references. | David approved the four MVP screens. Exact approved IDs are in `DESIGN.md`; older nodes are explicitly superseded. |
 | Architecture review | 2026-12-26 | Copilot SDK in VS Code, workspace read-only inspection, GitKraken MCP, Google Stitch MCP | Read README and all five project docs; inspected the docs-only repository and confirmed `main` was clean/up-to-date before documentation edits; retrieved Stitch project/design system and verified approved vs. superseded node IDs; revised `IMPLEMENTATION_PLAN.md` into the approved 2–3 hour production-MVP milestone and a post-launch enhancements milestone. Current worktree changes are limited to the requested documentation files. | Planning only. No application code, dependencies, migrations, production WordPress changes, tests, or deployment performed. Architecture and milestone approach approved; Developer handoff is limited to Milestone 1. Implementation has not started. |
-| Implementation | Pending | Not started | No application files changed | Milestone 1 Developer handoff instructions prepared |
-| QA and deployment | Pending | Not started | No build/test/deployment evidence exists | Record only after actual checks and explicit release approval |
+| Implementation | 2026-12-26 | Copilot Developer, Google Stitch MCP V2, npm, local Chromium/Playwright | Built the static Astro/TypeScript/Tailwind homepage with centralized English content, the approved responsive structure and tokens, self-hosted licensed fonts, light/dark preference, accessible menu, metadata, seven smoke tests, and a single-job CI workflow. Public links, unverified biography/education details, and unsupported project claims were intentionally omitted. | Implemented only within David's M1 handoff. Reviewed the four source HTML files and design system; visually inspected local light-mode captures at 390px and 1440px during implementation. Contact/content/canonical-host gates remain unresolved; no production or staging deployment. |
+| Essential validation | 2026-12-26 | Local npm, Astro, Playwright, Git | `npm install` and then clean `npm ci` succeeded; `npm run check` reported 0 errors, 0 warnings, 0 hints across 18 files; `npm run build` produced one static `/index.html`; `npm run test:e2e` passed all 7 tests, including 320/390/768/1440px overflow checks, menu/keyboard, system/manual theme persistence, metadata/fonts, reduced motion, project status, and contact-route withholding. `git diff --check` passed. `npm audit --omit=dev` found 0 vulnerabilities because the static site has no runtime dependencies. | Intermediate runs caught and fixed a 768px portrait-frame overflow and a dynamic mobile-menu locator issue. The first preview attempt collided with port 4321 already used by another local project; tests now use a strict dedicated port. GitHub Actions was added but not executed on GitHub. |
+| Dependency audit | 2026-12-26 | npm audit | Full `npm audit` reports 5 transitive findings (3 moderate, 2 high) through Astro's SVG optimizer dependencies (`css-select`, `css-what`, and `domutils`); the runtime-only audit is clear. | Did not force npm's suggested downgrade to Astro 5.15.9; that version has additional Astro advisories. This static build does not process user-supplied SVGs and the generated site has no Node runtime, but the build-tool alerts remain unresolved and need review before release. |
+| Time spent | 2026-12-26 | Local implementation session | Approximately 1 hour 2 minutes elapsed from the logged implementation start (20:49:53 CST) through final local validation and code commit (21:52:07 CST). | The 2–3 hour target was not treated as a release deadline because verified contact, biography/education facts, host access, and rollback preflight were not ready. |
+| Release QA | Pending | Not performed | No staging or production build has been tested with a confirmed canonical host; no sitemap/robots URL or contact route is emitted without verified inputs. | Keyboard/focus and reduced motion received essential browser coverage, but independent accessibility review, full manual assistive-technology QA, Lighthouse, backup/rollback, hosting, and production verification remain outstanding. |
 
 ## Architecture plan
 
-The approved architecture and revised two-milestone sequence are documented in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The Developer handoff is scoped to the production-ready MVP; implementation has not started. Architecture approval does not authorize production deployment or changes to WordPress/DNS.
+The approved architecture and revised two-milestone sequence are documented in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Milestone 1 application code and local checks are complete, but this is not yet a production-ready release: verified contact details, career/education facts, a canonical host, hosting access, and a confirmed WordPress backup/rollback path are missing. Architecture approval does not authorize production deployment or changes to WordPress/DNS.
 
 ## Evidence and reporting rules
 

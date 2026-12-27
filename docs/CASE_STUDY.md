@@ -20,9 +20,11 @@ This is a qualitative baseline, not a performance audit. Legacy page source, ass
 
 The existing site describes general web development services and experience. The proposed redesign prioritizes proof of current engineering capabilities and a clear recruiter path.
 
-## Solution (proposed)
+## Solution
 
-Static, content-driven architecture using Astro and TypeScript; shared light/dark themes; explicit AI workflow; honest project status; selected work; concise professional history; accessible navigation and contact.
+An English-first Astro static implementation now uses shared light/dark tokens, a centralized typed content module, responsive sections, an AI-assisted engineering workflow with a human review gate, project status badges, and accessible navigation. Unverified biography and education details are omitted. No public contact route is shown because no endpoint has been verified.
+
+The local build and essential Playwright checks are recorded in [AI_WORKFLOW.md](AI_WORKFLOW.md). The implementation has not been deployed; production WordPress and DNS remain untouched.
 
 ## Evidence
 
@@ -51,4 +53,4 @@ Lighthouse lab results vary by environment and are not real-user field data. Acc
 
 ## Outcome and lessons
 
-Pending implementation and measurement. Record actual engineering decisions, tradeoffs, test results, release date, and remaining limitations. Log the actual duration rather than claiming the target was achieved.
+Implementation and local validation are complete, but no deployment, contact submission, screenshots archived as release evidence, or performance measurement has occurred. No performance, accessibility-score, or conversion improvement is claimed. Record release evidence and any later measurements only after they are actually collected; see [AI_WORKFLOW.md](AI_WORKFLOW.md) for the current checks and blockers.
