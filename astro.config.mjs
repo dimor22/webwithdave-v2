@@ -2,19 +2,15 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
-const site = process.env.PUBLIC_SITE_URL;
+const site = 'https://webwithdave.com/';
 
-if (site) {
-  const parsedSite = new URL(site);
-
-  if (parsedSite.protocol !== 'https:') {
-    throw new Error('PUBLIC_SITE_URL must use HTTPS.');
-  }
+if (process.env.PUBLIC_SITE_URL && new URL(process.env.PUBLIC_SITE_URL).href !== site) {
+  throw new Error('PUBLIC_SITE_URL must match the approved canonical URL ' + site);
 }
 
 export default defineConfig({
   output: 'static',
-  ...(site ? { site } : {}),
+  site,
   i18n: {
     locales: ['en', 'es'],
     defaultLocale: 'en',
@@ -22,7 +18,7 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: site ? [sitemap()] : [],
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

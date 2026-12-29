@@ -4,3 +4,7 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+
+# WordPress screenshots and Lighthouse filmstrips require privacy review.
+/docs/evidence/before/*.png
+/docs/evidence/before/*.json

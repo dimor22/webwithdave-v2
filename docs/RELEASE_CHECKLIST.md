@@ -3,12 +3,12 @@
 ## Before modifying production
 
 - [ ] Keep a backup of the existing WordPress database and files using the hosting provider's supported backup method.
-- [ ] Save matching full-page desktop and mobile screenshots in docs/evidence/before/ (suggested desktop 1440x900; mobile 390x844).
-- [ ] Run Lighthouse against the legacy homepage on desktop and mobile. Use the same tool version, profiles, throttling, network and test environment for later comparison. Record date/time and environment.
-- [ ] Save the original reports (HTML or JSON) in docs/evidence/before/ and copy the scores into CASE_STUDY.md.
-- [ ] Check robots.txt, sitemap and Search Console if access is available; record outcomes without guessing.
+- [x] Save matching full-page desktop and mobile screenshots in docs/evidence/before/ (suggested desktop 1440x900; mobile 390x844).
+- [x] Run Lighthouse against the legacy homepage on desktop and mobile. Use the same tool version, profiles, throttling, network and test environment for later comparison. Record date/time and environment.
+- [x] Save the original reports (HTML or JSON) in docs/evidence/before/ and copy the scores into CASE_STUDY.md.
+- [ ] Check Search Console if access becomes available. Robots and sitemap reviewed in [baseline](evidence/before/README.md).
 - [ ] Verify public visibility and confidential-content permissions before pushing evidence.
-- [ ] Record current contact route and check how the new site will handle it.
+- [x] Record current contact route and check how the new site will handle it.
 
 ### Quick, repeatable capture (Chrome)
 
@@ -31,3 +31,8 @@ Open the production URL in Chrome, open DevTools, use its command menu to captur
 Repository: dimor22/webwithdave-v2. Public is appropriate for a recruiter-facing source portfolio only after reviewing files and Git history for secrets, private client information and unnecessary personal data.
 
 The GitHub repository is public and initialized with documentation. Production deployment is a separate step and has not been performed.
+
+## Hostinger checks before cutover
+
+- [ ] Restrict staging access before uploading the crawlable build.
+- [ ] Back up and reconcile existing host rules before installing dist/.htaccess. Verify HTTPS on both hosts and a 301 from www to the apex retaining paths and query strings.

@@ -85,3 +85,15 @@ Keep visual changes, publishing and deployment separate.
 ### December 28 hero portrait
 
 Local Playwright Chromium decoded the portrait at 320, 768 and 1440px without horizontal page overflow (exit 0). Build emitted five WebP sizes. Visual crop and full regression suite were not checked in this pass.
+
+### December 28 brand checks
+
+M-01 accepted by David. M-02 fixed locally. curl returned HTTP 200 for both favicons and social-card.png. npm run check, PUBLIC_SITE_URL=https://example.test npm run build and npm run build exited 0. Configured HTML contained two absolute card URLs. Default output omitted og:image. No live crawler or full regression run.
+
+### December 28 canonical build
+
+Check and build exited 0. Inspected apex canonical, og:url, both image URLs, robots sitemap reference, index and homepage XML, and copied .htaccess. npm run test:e2e exited 1 (4322 occupied), alternate preview exited early (1). npm run test:e2e -- --config playwright.seo.config.ts with temporary Python static server on 4398 exited 0 (13/13). Hostinger redirects remain untested.
+
+### December 28 WordPress baseline
+
+Public curl reads and visible Playwright capture exited 0. Both headless Lighthouse attempts exited 1 on a 403 browser check. The visible Chrome Lighthouse run with HTTP cache cleared exited 0. Both reports contained 200 documents, WordPress assets and no run warnings. Reviewed screenshot thumbnails and verified PNG dimensions. See [method and routes](evidence/before/README.md) and [results](CASE_STUDY.md). No form submission, private analytics or indexing verification.

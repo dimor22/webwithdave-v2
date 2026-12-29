@@ -13,15 +13,21 @@ Recovered December 26, 2026. Release remains blocked. The working tree was clean
 
 ## Current local checkpoint
 
-H-01 through H-05 are resolved locally. David approved email-only contact and five roles plus four education and certification entries. See [decisions D08–D09](DECISIONS.md) and the [QA report](QA_REPORT.md). Changes are uncommitted.
+H-01 through H-05 are resolved locally. David approved email-only contact and five roles plus four education and certification entries. See [decisions D08–D09](DECISIONS.md) and the [QA report](QA_REPORT.md). Remediation committed in 1b762f0.
 
 - `npm run check`, `npm run build` and `npm run test:e2e -- --config /private/tmp/wwd-fix.LtLzfA/preview.cjs` exited 0. All 13 tests passed on the running preview. Both mailto destinations were checked without sending email.
 - Chromium and axe covered both themes, four widths and two text sizes. CI and archived Lighthouse reports cover the prior build.
 
-Hero copy revised December 28. `npm run check` and `npm run build` exited 0. Review headline wrapping during visual QA.
+Hero copy revised December 28. `npm run check` and `npm run build` exited 0.
 
-December 28 — David’s supplied portrait replaces the hero placeholder. `npm run check`, `npm run build` and a targeted Chromium check exited 0. Review the crop during visual QA.
+December 28 — David’s supplied portrait replaces the hero placeholder. `npm run check`, `npm run build` and a targeted Chromium check exited 0.
 
-## Next decision
+David accepted the homepage at c9ae1f8. Added favicon and sharing card locally. Check and both builds exited 0, with asset checks in QA_REPORT.md.
 
-Review remaining visual differences and the favicon, then confirm hosting and canonical URL. Legacy baseline, staging, SEO checks, backup and rollback verification remain open. Follow the [release checklist](RELEASE_CHECKLIST.md) before any separately authorized deployment.
+December 28 — Canonical and social URLs, sitemap, robots.txt and www redirect prepared locally. npm run check and npm run build exited 0. Standard Playwright startup failed, then 13/13 passed on an isolated static server.
+
+December 28 — WordPress baseline captured. Public curl checks, visible Chrome screenshots and cache-cleared Lighthouse script exited 0. Headless audits failed (403). See [results](CASE_STUDY.md) and [URL inventory](evidence/before/README.md). Raw evidence is local only.
+
+## Next action
+
+Resolve legacy routes, especially /es/ and /30-second-pitch/, and verify indexing if Search Console access is available. Prepare protected staging, backup and rollback before cutover.

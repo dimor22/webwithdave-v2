@@ -34,13 +34,13 @@ npm run test:e2e
 - `src/content/locales/en.ts` holds the typed English content separately from Astro components. Astro i18n registers `en` as the default and `es` as a planned locale; no Spanish page, translation, or selector is published.
 - Small TypeScript modules support a system-default, persistent theme toggle and an accessible responsive menu.
 - The approved Space Grotesk, Inter, and JetBrains Mono Latin WOFF2 fonts are self-hosted under `public/fonts/`, with their OFL license files.
-- `PUBLIC_SITE_URL` is intentionally unset until the canonical static host is confirmed. Supplying a verified HTTPS URL adds canonical metadata and the Astro sitemap. No `robots.txt` or sitemap URL is emitted before that decision.
+- Builds use https://webwithdave.com/ for canonical and social URLs, robots.txt and sitemap-index.xml. Leave PUBLIC_SITE_URL unset or set it to that origin. Protect staging from indexing separately.
 
 ## Factual and release gates
 
 Project cards use only supplied project names and statuses; stack tags appear only for this portfolio's verified implementation. Unverified career, education, contact, profile, and project-detail claims are omitted. No public portrait or project screenshots were supplied, so none are fabricated. David approved the résumé entries and an email-only contact path. Both contact links open a mail client. No phone number, résumé file or form is included.
 
-No production deployment, DNS change, WordPress modification, or backup/rollback verification has been performed. The live WordPress site remains untouched. Do not treat the current build as release-ready until canonical host, hosting access, and rollback preflight are verified.
+No production deployment, DNS change, WordPress modification, or backup/rollback verification has been performed. The live WordPress site remains untouched. Do not treat the current build as release-ready until redirects, hosting access, and rollback preflight are verified.
 
 ## Project documentation
 

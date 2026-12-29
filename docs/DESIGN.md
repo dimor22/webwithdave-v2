@@ -44,3 +44,7 @@ These earlier Spanish-first concepts are retained in the same Stitch project as 
 - Keep portrait and project-card visuals typographic until authentic, approved assets are supplied.
 - Contact links and role/education details are pending verification; no inert production links or fake details should ship.
 - The approved design references are recorded here. Architecture decisions and phased implementation are in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). No application implementation or production change is authorized by design approval alone.
+
+### December 28 brand assets
+
+Local favicon uses a blue W on navy in SVG and ICO. The 1200×630 social-card.png uses the homepage wordmark, Space Grotesk and dark palette. These new assets await review.

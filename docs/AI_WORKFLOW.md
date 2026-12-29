@@ -69,3 +69,9 @@ Codex used `project-develop` to compare the developer résumé entries and imple
 On December 28, Codex revised the English hero headline and summary at David’s request and checked the generated homepage.
 
 December 28 — Codex integrated David’s supplied PNG using Astro Image and removed the placeholder styles and locale field.
+
+December 28 — Codex created favicon variants and rendered a typographic sharing card with local Chromium. Added conditional social metadata and checked both build modes. No publication.
+
+December 28 — Codex applied David’s apex domain choice, prepared www redirection and verified generated SEO files and browser regressions locally.
+
+December 28 — Codex captured the public WordPress baseline with curl, Playwright and Lighthouse, excluded browser-check responses and warm-cache runs, and documented eight public routes. Raw images and reports remain local pending David’s review. No production changes.

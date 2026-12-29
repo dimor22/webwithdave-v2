@@ -12,9 +12,7 @@ The legacy homepage was successfully loaded in a remote Chrome browser on Decemb
 - WordPress-related markup, including a Contact Form 7 container and WordPress skip-link target.
 - No dedicated AI development or selected project section was visible in the homepage content.
 
-An earlier web retrieval tool could not retrieve the www/non-www URLs or robots.txt; that is not proof of downtime or search-engine exclusion. Remote browser access succeeded. Search Console, sitemap, indexing, and firewall behavior remain unverified.
-
-This is a qualitative baseline, not a performance audit. Legacy page source, assets, visual screenshots and Lighthouse reports have not yet been archived in this repository.
+The December 28 follow-up captured the rendered homepage and audited public routes. See the [URL inventory and measurement method](evidence/before/README.md). Search Console indexing remains unverified.
 
 ## Problem
 
@@ -28,25 +26,25 @@ The local build and essential Playwright checks are recorded in [AI_WORKFLOW.md]
 
 ## Evidence
 
-Add real screenshots and lighthouse reports under the evidence directories. Use identical URLs/conditions (production where possible), viewports and measurement methods for both versions.
+December 28, 2026, around 19:04 Managua time. One cache-cleared Lighthouse run per profile after the browser check. Raw reports and screenshots are held locally pending privacy review.
 
-| Metric | Legacy | Redesign | Delta |
-|---|---|---|---|
-| Mobile performance | Pending | Pending | Pending |
-| Desktop performance | Pending | Pending | Pending |
-| Mobile accessibility (Lighthouse) | Pending | Pending | Pending |
-| Mobile best practices | Pending | Pending | Pending |
-| Mobile SEO | Pending | Pending | Pending |
-| LCP (lab, ms) | Pending | Pending | Pending |
-| CLS (lab) | Pending | Pending | Pending |
-| TBT (lab, ms) | Pending | Pending | Pending |
-| Transfer size (KB, same conditions) | Pending | Pending | Pending |
+| Metric | WordPress mobile | WordPress desktop | Astro mobile | Astro desktop |
+|---|---:|---:|---:|---:|
+| Performance | 72 | 71 | Pending | Pending |
+| Accessibility | 97 | 97 | Pending | Pending |
+| Best practices | 96 | 100 | Pending | Pending |
+| SEO | 92 | 92 | Pending | Pending |
+| LCP (ms) | 8544 | 2732 | Pending | Pending |
+| CLS | 0 | 0.142 | Pending | Pending |
+| TBT (ms) | 0 | 0 | Pending | Pending |
+| Transfer (decimal KB) | 1394.6 | 1605.1 | Pending | Pending |
+| Requests | 77 | 77 | Pending | Pending |
 
 Lighthouse lab results vary by environment and are not real-user field data. Accessibility scores are not a substitute for keyboard and assistive-technology testing. Conversion impact requires real usage data and cannot be inferred from this comparison.
 
-### Screenshots (pending)
+### Screenshots
 
-- Before: desktop and mobile, entire page.
+- Full-page originals are in `docs/evidence/before/desktop.png` and `mobile.png`.
 - After: desktop and mobile in both light and dark modes.
 - Store screenshots in matching directories and insert Markdown images here after they exist.
 - Review all images before public publication; exclude any private or unapproved content.
