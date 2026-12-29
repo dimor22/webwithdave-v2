@@ -65,3 +65,7 @@ David approved H-01 through H-03 and regression coverage. Codex used `project-de
 ## Public content and contact remediation
 
 Codex used `project-develop` to compare the developer résumé entries and implement David's explicit email-only and publication choices. The contact and employment tests now verify the approved destinations, roles, dates and credential statuses. No résumé files or phone numbers were added. The [QA report](QA_REPORT.md) records local results and limits.
+
+On December 28, Codex revised the English hero headline and summary at David’s request and checked the generated homepage.
+
+December 28 — Codex integrated David’s supplied PNG using Astro Image and removed the placeholder styles and locale field.

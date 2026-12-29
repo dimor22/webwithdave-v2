@@ -81,3 +81,7 @@ Reviewed local screenshots, embedded filmstrips, full-page images, request URLs,
 The local scores cannot establish production indexing, accessibility conformance or improvement over WordPress. Physical devices, native browser zoom, screen reader interaction, legacy baseline and production comparisons remain unverified. Review prior dependency audit findings. Confirm host, canonical, sitemap and robots output, staging access, backup and tested rollback under the [release checklist](RELEASE_CHECKLIST.md).
 
 Keep visual changes, publishing and deployment separate.
+
+### December 28 hero portrait
+
+Local Playwright Chromium decoded the portrait at 320, 768 and 1440px without horizontal page overflow (exit 0). Build emitted five WebP sizes. Visual crop and full regression suite were not checked in this pass.

@@ -22,7 +22,6 @@ export interface HomeContent {
     primaryAction: string;
     secondaryAction: string;
     proofPoints: string[];
-    portraitNote: string;
   };
   workflow: {
     eyebrow: string;

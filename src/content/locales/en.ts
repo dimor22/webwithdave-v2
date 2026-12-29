@@ -18,13 +18,12 @@ export const homeContent: HomeContent = {
   hero: {
     name: 'David Lopez Gamez',
     role: 'Full-stack developer',
-    headline: 'Human experience. Artificial intelligence. Real solutions.',
+    headline: 'Senior full-stack developer specializing in PHP, Laravel, and WordPress.',
     summary:
-      'AI can accelerate the work. Clear engineering decisions, human review, and testing keep the result grounded.',
+      'I use AI to explore solutions and draft code, then review and test the changes myself. I’m open to remote roles.',
     primaryAction: 'Explore selected work',
     secondaryAction: 'Let’s connect',
     proofPoints: ['English-first portfolio', 'Human review & QA'],
-    portraitNote: 'Portrait intentionally omitted',
   },
   workflow: {
     eyebrow: 'AI-assisted engineering lifecycle',

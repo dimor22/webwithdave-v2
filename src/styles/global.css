@@ -448,63 +448,14 @@ h1 {
 }
 
 .portrait-frame {
-  position: relative;
-  display: flex;
-  min-height: 0;
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  object-fit: cover;
+  object-position: center top;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background:
-    linear-gradient(135deg, transparent 49.8%, var(--border) 50%, transparent 50.2%),
-    linear-gradient(45deg, transparent 49.8%, var(--border) 50%, transparent 50.2%),
-    var(--surface);
-}
-
-.portrait-frame-top {
-  position: absolute;
-  top: 0.875rem;
-  right: 1rem;
-  left: 1rem;
-  display: flex;
-  justify-content: space-between;
-  color: var(--on-surface-muted);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-}
-
-.portrait-frame-mark {
-  display: flex;
-  width: 4.5rem;
-  height: 4.5rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-}
-
-.portrait-frame-mark span {
-  width: 0.25rem;
-  height: 1.25rem;
-  border-radius: 99px;
-  background: var(--primary);
-}
-
-.portrait-frame-mark span:nth-child(2) {
-  height: 2rem;
-  background: var(--secondary-text);
-}
-
-.portrait-frame p {
-  margin: 0.75rem 0 0;
-  color: var(--on-surface-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
 }
 
 .content-section {
@@ -856,10 +807,6 @@ h1 {
     padding-block: 5rem 4rem;
   }
 
-  .portrait-frame {
-    min-height: 20rem;
-  }
-
   .workflow-grid,
   .expertise-grid,
   .project-grid {
@@ -897,7 +844,6 @@ h1 {
   }
 
   .portrait-frame {
-    min-height: 0;
     aspect-ratio: 4 / 5;
   }
 

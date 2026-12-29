@@ -18,6 +18,10 @@ H-01 through H-05 are resolved locally. David approved email-only contact and fi
 - `npm run check`, `npm run build` and `npm run test:e2e -- --config /private/tmp/wwd-fix.LtLzfA/preview.cjs` exited 0. All 13 tests passed on the running preview. Both mailto destinations were checked without sending email.
 - Chromium and axe covered both themes, four widths and two text sizes. CI and archived Lighthouse reports cover the prior build.
 
+Hero copy revised December 28. `npm run check` and `npm run build` exited 0. Review headline wrapping during visual QA.
+
+December 28 — David’s supplied portrait replaces the hero placeholder. `npm run check`, `npm run build` and a targeted Chromium check exited 0. Review the crop during visual QA.
+
 ## Next decision
 
 Review remaining visual differences and the favicon, then confirm hosting and canonical URL. Legacy baseline, staging, SEO checks, backup and rollback verification remain open. Follow the [release checklist](RELEASE_CHECKLIST.md) before any separately authorized deployment.
