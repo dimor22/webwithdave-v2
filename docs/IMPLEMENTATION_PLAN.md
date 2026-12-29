@@ -1,6 +1,6 @@
 # Web With Dave 2.0 — Implementation Plan
 
-**Status:** Architecture approved; two-milestone plan revised for the launch objective. Milestone 1 is implemented and locally validated; David approved the public résumé entries and email-only contact route. See [STATUS.md](STATUS.md) for outstanding release checks.
+**Planning record.** Milestone 1 reached Hostinger staging on December 28. The original placeholders and preflight assumptions below describe earlier planning stages. See [current status](STATUS.md) and [decisions](DECISIONS.md) for subsequent approvals.
 **Original architecture-planning scope:** Documentation and read-only repository/design inspection only; no application implementation had been performed at that time. The current M1 implementation status is recorded below and in [AI_WORKFLOW.md](AI_WORKFLOW.md).
 
 ## Architecture overview

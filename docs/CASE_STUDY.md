@@ -1,4 +1,6 @@
-# Case study — Web With Dave 2.0
+# Migrating Web With Dave from WordPress to Astro
+
+**Staging verified, production comparison pending.** The new portfolio puts projects and experience ahead of the previous services pitch. The migration also changes how visitors make contact and leaves a Spanish homepage to account for before launch.
 
 ## Baseline: December 26, 2026
 
@@ -22,7 +24,7 @@ The existing site describes general web development services and experience. The
 
 An English-first Astro static implementation now uses shared light/dark tokens, a centralized typed content module, responsive sections, an AI-assisted engineering workflow with a human review gate, project status badges, and accessible navigation. The local build includes five approved roles, four education and certification entries, and a direct email contact link. See the [QA report](QA_REPORT.md) for current checks and historical local evidence.
 
-The local build and essential Playwright checks are recorded in [AI_WORKFLOW.md](AI_WORKFLOW.md). The implementation has not been deployed; production WordPress and DNS remain untouched.
+David deployed the build to Hostinger staging. All 13 [browser tests](QA_REPORT.md) passed there, including keyboard navigation, theme persistence, and contact destinations. WordPress remains in production.
 
 ## Evidence
 
@@ -46,7 +48,7 @@ Lighthouse lab results vary by environment and are not real-user field data. Acc
 
 - Full-page originals are in `docs/evidence/before/desktop.png` and `mobile.png`.
 - After: desktop and mobile in both light and dark modes.
-- Store screenshots in matching directories and insert Markdown images here after they exist.
+- Use the [same measurement procedure](evidence/before/README.md) after cutover.
 - Review all images before public publication; exclude any private or unapproved content.
 
 ## Outcome and lessons

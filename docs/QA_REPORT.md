@@ -1,6 +1,16 @@
 # Milestone 1 QA report
 
-**Release blocked.** Audit of the local Astro production build at `a5bde72` on December 26, 2026. No application edits, production tests or contact submissions. High issues require resolution before launch.
+## December 28 Hostinger staging
+
+Public HTTPS GETs at staging.webwithdave.com returned 200. Homepage HTML, robots.txt, both sitemap files and favicons matched local dist byte for byte. The social card differed in encoding but decoded to identical 1200×630 RGBA pixels. The canonical points to production. Staging allows crawling with no observed robots meta or X-Robots-Tag exclusion. Restrict staging separately.
+
+`npm run test:e2e -- --config playwright.staging-review.config.ts --max-failures=1` exited 0 (13/13). Temporary config used the project settings with staging baseURL and no local webServer. No mail sent. Production redirects, backup and restore remain unverified.
+
+All five high findings were resolved before staging. David accepted the homepage visuals and the favicon now loads. See the [release checklist](RELEASE_CHECKLIST.md) for remaining checks.
+
+## Historical audit and remediation
+
+The original December 26 audit covered local build `a5bde72`. Findings and screenshots below describe the builds tested at the time.
 
 ## Latest local retest — H-04 and H-05
 
@@ -9,7 +19,7 @@
 - **H-04** — David approved email only. The hero reaches Contact, and both the visible address and “Let’s talk” target the approved mailto URI. Playwright checked both destinations at all four required widths without sending mail. Mail client configuration and delivery remain untested.
 - **H-05** — Compared two developer résumés and used David's approved entries. Checked the five roles and dates, two completed credentials, an in-progress degree and an expected certificate. No independent issuer verification was performed. Project descriptions remain limited to verified material.
 - **Verification** — `npm run check` (zero diagnostics), `npm run build` (one static page), `npm run test:e2e -- --config /private/tmp/wwd-fix.LtLzfA/preview.cjs` (13/13) and the temporary Chromium content probe all exited 0. Served HTML matched the build. Both themes at 320, 390, 768 and 1440px with 100% and 200% root text passed width checks and returned no axe violations. The temporary config reused the existing local preview. No new CI or Lighthouse run.
-- The contact panel and credential lists supersede the missing sections in the original visual comparison. Review remaining design differences against the current build.
+- The contact panel and credential lists supersede the missing sections in the original visual comparison. David subsequently accepted the homepage at `c9ae1f8`.
 
 ## Earlier local retest — H-01 through H-03
 
@@ -76,11 +86,7 @@ Original [mobile JSON](evidence/local-a5bde72/lighthouse-mobile.json) and [deskt
 
 Reviewed local screenshots, embedded filmstrips, full-page images, request URLs, headers configuration and report text. No private client material, credentials or personal filesystem paths were identified. The reports retain localhost, browser and benchmark metadata and the intended public portfolio name. All six recovered copies matched their originals byte for byte. Two new diagnostic captures are included separately. Superseded captures and Stitch source assets were excluded. No external publication took place.
 
-## Release gates and next decision
-
-The local scores cannot establish production indexing, accessibility conformance or improvement over WordPress. Physical devices, native browser zoom, screen reader interaction, legacy baseline and production comparisons remain unverified. Review prior dependency audit findings. Confirm host, canonical, sitemap and robots output, staging access, backup and tested rollback under the [release checklist](RELEASE_CHECKLIST.md).
-
-Keep visual changes, publishing and deployment separate.
+## December 28 verification history
 
 ### December 28 hero portrait
 

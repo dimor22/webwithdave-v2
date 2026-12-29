@@ -41,8 +41,8 @@ These earlier Spanish-first concepts are retained in the same Stitch project as 
 
 - Implement shared tokens and components in Astro/TypeScript/Tailwind; theme variants change semantic tokens, not layout.
 - Keep the approved mobile order and vertical AI lifecycle; expand to the desktop grid without duplicating page templates.
-- Keep portrait and project-card visuals typographic until authentic, approved assets are supplied.
-- Contact links and role/education details are pending verification; no inert production links or fake details should ship.
+- David supplied the hero portrait on December 28. Project cards remain typographic.
+- The implementation uses David’s approved email links and career entries. See [D08–D10](DECISIONS.md).
 - The approved design references are recorded here. Architecture decisions and phased implementation are in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). No application implementation or production change is authorized by design approval alone.
 
 ### December 28 brand assets

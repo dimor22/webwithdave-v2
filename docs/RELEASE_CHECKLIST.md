@@ -1,38 +1,30 @@
-# Capture baseline and release
+# Hostinger release checklist
 
-## Before modifying production
+The December 28 staging upload is the latest verified build. David owns the production decision. Recheck any item affected by a subsequent change.
 
-- [ ] Keep a backup of the existing WordPress database and files using the hosting provider's supported backup method.
-- [x] Save matching full-page desktop and mobile screenshots in docs/evidence/before/ (suggested desktop 1440x900; mobile 390x844).
-- [x] Run Lighthouse against the legacy homepage on desktop and mobile. Use the same tool version, profiles, throttling, network and test environment for later comparison. Record date/time and environment.
-- [x] Save the original reports (HTML or JSON) in docs/evidence/before/ and copy the scores into CASE_STUDY.md.
-- [ ] Check Search Console if access becomes available. Robots and sitemap reviewed in [baseline](evidence/before/README.md).
-- [ ] Verify public visibility and confidential-content permissions before pushing evidence.
-- [x] Record current contact route and check how the new site will handle it.
+## Evidence and staging
 
-### Quick, repeatable capture (Chrome)
+- [x] Capture WordPress full-page screenshots and original mobile and desktop Lighthouse reports. Record [baseline scores](CASE_STUDY.md) and the [measurement procedure](evidence/before/README.md).
+- [x] Inventory the public WordPress URLs, robots rules, sitemap, and contact form. Document the switch to email.
+- [x] Confirm the production origin, canonical and social metadata, robots output, and sitemap.
+- [x] Run diagnostics and a static build. Upload to staging and check the served homepage and assets.
+- [x] Verify responsive layout, keyboard behavior, both themes, persistence, and mail link destinations in [Chromium](QA_REPORT.md).
+- [ ] Restrict staging access separately from production. Verify an anonymous visitor cannot view the protected preview.
+- [ ] Review permission to publish any raw captures. Family photos and contact details are visible in the originals. Keep unapproved files out of Git.
 
-Open the production URL in Chrome, open DevTools, use its command menu to capture a full-size screenshot. Use device emulation for the mobile viewport and capture again. Run the Lighthouse panel in mobile and desktop modes and export the reports. Save the viewports and settings used. Repeat after deployment in the same environment.
+## Before replacing WordPress
 
-## Before release
+- [ ] Review prior dependency audit findings. Record any remaining limitations from native zoom and screen reader testing.
+- [ ] Review remaining public links, the favicon, and the sharing card. Check a physical phone and the mail client handoff.
+- [ ] Decide which [legacy URLs and anchors](evidence/before/README.md) to preserve, redirect, or retire. Check Search Console for indexed pages and inbound traffic if available.
+- [ ] Confirm the production document root, HTTPS on both hostnames, and existing Hostinger redirects.
+- [ ] Back up WordPress files, hidden files, database, and hosting rules. Record a private backup reference. Verify restoration in isolation and retain a recoverable copy outside the public root.
+- [ ] Identify the exact release commit. Rerun the [validation commands](../README.md#verify-changes) on the release candidate. Reconcile `dist/.htaccess` with host rules and confirm the archive includes hidden files.
+- [ ] Obtain David’s explicit approval for the production change and rollback plan.
 
-- [ ] Run the project's actual type-check, build and tests; record commands and results.
-- [ ] Verify mobile, keyboard navigation, both themes, theme persistence and contact path.
-- [ ] Review final public content, project links, career dates and credentials.
-- [ ] Confirm canonical URL, OG metadata, robots.txt and sitemap.
-- [ ] Deploy to staging first if available. Keep the old version recoverable.
-- [ ] Use the chosen hosting approach; never delete the old WordPress install or alter DNS casually.
-- [ ] Verify production homepage and assets from an external browser.
-- [ ] Capture after screenshots and reports in docs/evidence/after/.
-- [ ] Update comparisons, README, work log and remaining limitations; add release tag if appropriate.
+## Cutover and recovery
 
-## Publishing
-
-Repository: dimor22/webwithdave-v2. Public is appropriate for a recruiter-facing source portfolio only after reviewing files and Git history for secrets, private client information and unnecessary personal data.
-
-The GitHub repository is public and initialized with documentation. Production deployment is a separate step and has not been performed.
-
-## Hostinger checks before cutover
-
-- [ ] Restrict staging access before uploading the crawlable build.
-- [ ] Back up and reconcile existing host rules before installing dist/.htaccess. Verify HTTPS on both hosts and a 301 from www to the apex retaining paths and query strings.
+- [ ] Publish the contents of `dist/` in the confirmed document root. Exclude ZIP files, macOS archive metadata, source files, and backups.
+- [ ] Check the homepage, images, fonts, navigation, email links, robots file, sitemap, and approved legacy paths from an external browser. Verify that `www` returns a 301 to the HTTPS apex with path and query preserved.
+- [ ] If critical checks fail, stop the rollout and follow the approved rollback plan. Restore the prior document root and host rules, recover the database if affected, and verify WordPress and contact access.
+- [ ] After successful verification, record the release commit and date. Repeat the baseline procedure, save reviewed evidence under `docs/evidence/after/`, update the case study and status, and check sitemap submission if Search Console is available.

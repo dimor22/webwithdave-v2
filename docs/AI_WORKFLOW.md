@@ -1,6 +1,6 @@
 # AI-assisted engineering workflow
 
-The purpose of this log is to demonstrate an intentional, verifiable process—not to claim that AI did work it did not perform. Record actual tools, outputs, human review, and what was not tested.
+David approved the design, provided the portrait and career content, selected email contact, and deployed the build to staging. Codex assisted with planning, implementation, browser checks, and evidence collection. David retains production release authority.
 
 ## Roles
 
@@ -9,9 +9,11 @@ The purpose of this log is to demonstrate an intentional, verifiable process—n
 | Architect | Scope, architecture, requirements, risks | Review and approve the implementation plan before coding |
 | Designer | Stitch concept and shared dark/light design system | David approved the four English-first MVP screens |
 | Developer | Astro components, themes, content, and essential tests | Implemented the M1 application and ran local checks; final human content/release review remains pending |
-| Reviewer | QA, accessibility, SEO, performance | Independent review, assistive-technology testing, Lighthouse, and post-deploy verification remain pending |
+| Reviewer | QA, accessibility, SEO, performance | WordPress baseline and staging Chromium checks complete. Screen reader testing and post-launch measurements remain open. |
 
-## Decision log
+## Initial planning decisions
+
+See the [decision log](DECISIONS.md) for subsequent approvals.
 
 | Decision | Rationale | Status |
 |---|---|---|
@@ -21,7 +23,7 @@ The purpose of this log is to demonstrate an intentional, verifiable process—n
 | Shared light/dark theme tokens | Consistent components and user theme preference | Implemented with system default, saved preference, and an early theme bootstrap |
 | Clearly marked project status and factual safeguards | Accuracy and credibility | Approved requirement |
 | Preserve production WordPress during build/staging | Protect live site and provide rollback | Required; no production changes made |
-| Omit unverified copy and contact routes | Avoid fabricated public claims or dead links | No verified email/profile, career/education source, canonical host, hosting access, or rollback evidence was supplied; release remains blocked |
+| Omit unverified copy and contact routes | Avoid fabricated public claims or dead links | Initially missing. David later supplied email, career details, and canonical host. Rollback remains unverified. |
 
 ## Work log
 
@@ -75,3 +77,7 @@ December 28 — Codex created favicon variants and rendered a typographic sharin
 December 28 — Codex applied David’s apex domain choice, prepared www redirection and verified generated SEO files and browser regressions locally.
 
 December 28 — Codex captured the public WordPress baseline with curl, Playwright and Lighthouse, excluded browser-check responses and warm-cache runs, and documented eight public routes. Raw images and reports remain local pending David’s review. No production changes.
+
+Codex checked David’s Hostinger staging upload on December 28 using public HTTPS reads and the existing Chromium suite. No hosting settings changed.
+
+Codex refreshed the repository README and release records for the verified staging checkpoint, separated historical findings from current results, and checked local Markdown links against tracked files.
