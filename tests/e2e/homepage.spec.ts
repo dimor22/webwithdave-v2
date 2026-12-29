@@ -141,10 +141,25 @@ test('keyboard focus and reduced-motion preference remain supported', async ({ p
   expect(Number.parseFloat(transitionDuration)).toBeLessThanOrEqual(0.00001);
 });
 
-test('project status is explicit', async ({ page }) => {
+test('project cards show completion, technologies and Versalo links', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('article').filter({ hasText: 'Versalo' })).toContainText('Completed');
+  const portfolio = page.getByRole('article').filter({ hasText: 'Web With Dave 2.0' });
+  const versalo = page.getByRole('article').filter({ hasText: 'Versalo' });
+  for (const card of [portfolio, versalo]) {
+    await expect(card).toContainText('Completed');
+    await expect(card.locator('p')).toBeVisible();
+    await expect(card).toContainText('Astro');
+    await expect(card).toContainText('TypeScript');
+  }
+  await expect(portfolio).toContainText('Tailwind CSS');
+  await expect(versalo).toContainText('Native CSS');
+  await expect(versalo.getByRole('link', { name: 'Live demo for Versalo' })).toHaveAttribute(
+    'href', 'https://dimor22.github.io/versalo-landing-page/',
+  );
+  await expect(versalo.getByRole('link', { name: 'GitHub repository for Versalo' })).toHaveAttribute(
+    'href', 'https://github.com/dimor22/versalo-landing-page',
+  );
   await expect(page.getByRole('article').filter({ hasText: 'WP Agency Blocks' })).toContainText(
     'In Development',
   );
@@ -153,7 +168,7 @@ test('project status is explicit', async ({ page }) => {
   );
 });
 
-test('the hero leads to the approved email without a form or social links', async ({ page }) => {
+test('the hero leads to email and LinkedIn contact options', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
@@ -162,7 +177,12 @@ test('the hero leads to the approved email without a form or social links', asyn
     await expect(page).toHaveURL(/#contact$/);
     const contact = page.locator('#contact');
     const email = 'dimor22@gmail.com';
-    await expect(contact.getByRole('link')).toHaveCount(2);
+    await expect(contact.getByRole('link')).toHaveCount(3);
+    const linkedIn = contact.getByRole('link', { name: 'LinkedIn', exact: true });
+    await expect(linkedIn).toHaveAttribute('href', 'https://www.linkedin.com/in/dlopezwd/');
+    await expect(linkedIn).toBeInViewport();
+    await linkedIn.hover();
+    await expect(linkedIn.locator('svg')).toHaveCSS('transform', 'none');
     for (const name of ['Let’s talk', email]) {
       const link = contact.getByRole('link', { name, exact: true });
       await expect(link).toBeInViewport();
@@ -170,6 +190,16 @@ test('the hero leads to the approved email without a form or social links', asyn
     }
     await expect(contact.locator('form')).toHaveCount(0);
   }
+});
+
+test('LinkedIn logo responds to keyboard focus when motion is enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'dark' });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'dimor22@gmail.com' }).focus();
+  await page.keyboard.press('Tab');
+  const linkedIn = page.getByRole('link', { name: 'LinkedIn', exact: true });
+  await expect(linkedIn).toBeFocused();
+  await expect(linkedIn.locator('svg')).not.toHaveCSS('transform', 'none');
 });
 
 test('work history and education distinguish current, expected and completed entries', async ({ page }) => {

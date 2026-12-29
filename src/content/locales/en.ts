@@ -92,16 +92,23 @@ export const homeContent: HomeContent = {
   projects: {
     eyebrow: 'Selected work',
     title: 'Recent and active projects.',
-    summary: 'Project names and statuses are shown without unverified claims or invented results.',
-    moreNote: 'No external project links are published until they are verified.',
     items: [
       {
         name: 'Web With Dave 2.0',
-        status: 'In Development',
-        summary: 'This portfolio redesign and its engineering case study are in progress.',
+        status: 'Completed',
+        summary: 'I rebuilt my WordPress portfolio as a static site with responsive images, light and dark themes, and keyboard-friendly navigation.',
         tags: ['Astro', 'TypeScript', 'Tailwind CSS'],
       },
-      { name: 'Versalo', status: 'Completed' },
+      {
+        name: 'Versalo',
+        status: 'Completed',
+        summary: 'A demo landing page for a fictional Shopify translation app, with inline signup validation and analytics event tracking.',
+        tags: ['Astro', 'TypeScript', 'Native CSS'],
+        links: [
+          { label: 'Live demo', href: 'https://dimor22.github.io/versalo-landing-page/' },
+          { label: 'GitHub repository', href: 'https://github.com/dimor22/versalo-landing-page' },
+        ],
+      },
       { name: 'WP Agency Blocks', status: 'In Development' },
       { name: 'Daily Stars', status: 'In Development' },
     ],
@@ -181,6 +188,7 @@ export const homeContent: HomeContent = {
     summary: 'Tell me about the role or project you have in mind and what you’d like to build.',
     action: 'Let’s talk',
     email: 'dimor22@gmail.com',
+    linkedIn: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dlopezwd/' },
   },
   footer: {
     role: 'Full-stack developer',

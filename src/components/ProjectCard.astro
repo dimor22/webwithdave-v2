@@ -1,14 +1,10 @@
 ---
 import StatusBadge from './StatusBadge.astro';
+import type { HomeContent } from '../i18n/types';
 
-interface Props {
-  name: string;
-  status: 'Completed' | 'In Development';
-  summary?: string;
-  tags?: string[];
-}
+type Props = HomeContent['projects']['items'][number];
 
-const { name, status, summary, tags = [] } = Astro.props;
+const { name, status, summary, tags = [], links = [] } = Astro.props;
 ---
 
 <article class="project-card">
@@ -21,5 +17,12 @@ const { name, status, summary, tags = [] } = Astro.props;
     <ul class="tag-list project-tags" aria-label={`${name} technologies`}>
       {tags.map((tag) => <li><span class="tech-tag">{tag}</span></li>)}
     </ul>
+  )}
+  {links.length > 0 && (
+    <div class="project-links">
+      {links.map(({ label, href }) => (
+        <a href={href} aria-label={`${label} for ${name}`}>{label}<span aria-hidden="true"> ↗</span></a>
+      ))}
+    </div>
   )}
 </article>

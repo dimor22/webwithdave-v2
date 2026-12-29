@@ -103,3 +103,11 @@ Check and build exited 0. Inspected apex canonical, og:url, both image URLs, rob
 ### December 28 WordPress baseline
 
 Public curl reads and visible Playwright capture exited 0. Both headless Lighthouse attempts exited 1 on a 403 browser check. The visible Chrome Lighthouse run with HTTP cache cleared exited 0. Both reports contained 200 documents, WordPress assets and no run warnings. Reviewed screenshot thumbnails and verified PNG dimensions. See [method and routes](evidence/before/README.md) and [results](CASE_STUDY.md). No form submission, private analytics or indexing verification.
+
+### December 28 local project cards
+
+`npm run check`, `npm run build` and `npm run test:e2e -- --config playwright.projects.config.ts` exited 0. All 13 tests passed with a temporary config serving dist on loopback port 4398. Card assertions cover both completed statuses, summaries, stacks and exact Versalo destinations. Separate public GETs returned HTTP 200 and matching titles for both links. Staging predates this change.
+
+### Local LinkedIn contact update
+
+`npm run check`, `npm run build` and `npm run test:e2e -- --config playwright.contact.config.ts` exited 0. Temporary static preview on port 4398 passed 14/14 tests including the supplied URL, reduced motion at four widths and dark theme keyboard focus animation. No external profile navigation.

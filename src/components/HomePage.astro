@@ -90,12 +90,10 @@ const content = homeContent;
           id="projects-title"
           eyebrow={content.projects.eyebrow}
           title={content.projects.title}
-          summary={content.projects.summary}
         />
         <div class="project-grid">
           {content.projects.items.map((project) => <ProjectCard {...project} />)}
         </div>
-        <p class="section-footnote">{content.projects.moreNote}</p>
       </section>
 
       <div class="credentials-grid">
@@ -161,6 +159,13 @@ const content = homeContent;
             <span aria-hidden="true">↗</span>
           </a>
           <a class="contact-email" href={`mailto:${content.contact.email}`}>{content.contact.email}</a>
+          <a class="button button-secondary contact-linkedin" href={content.contact.linkedIn.href}>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM5.4 3.3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.6 9v11.4h3.6V9Zm5.8 0v11.4H13v-5.6c0-1.6.3-3 2.2-3s1.9 1.7 1.9 3.1v5.5h3.6v-6.2c0-3.1-.7-5.5-4.3-5.5-1.7 0-2.9.9-3.4 1.9V9Z" />
+            </svg>
+            {content.contact.linkedIn.label}
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </div>

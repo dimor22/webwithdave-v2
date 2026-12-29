@@ -81,3 +81,7 @@ December 28 — Codex captured the public WordPress baseline with curl, Playwrig
 Codex checked David’s Hostinger staging upload on December 28 using public HTTPS reads and the existing Chromium suite. No hosting settings changed.
 
 Codex refreshed the repository README and release records for the verified staging checkpoint, separated historical findings from current results, and checked local Markdown links against tracked files.
+
+David confirmed both completed projects. Codex checked the Versalo README and public destinations, updated the cards and tests, and verified the local build.
+
+David supplied his LinkedIn profile. Codex added the inline logo, hover and focus effects, reduced-motion behavior and Chromium coverage.

@@ -14,7 +14,7 @@ Astro 7 generates static HTML at build time. TypeScript checks the content struc
 - **Themes** follow the system preference until a visitor saves a light or dark preference.
 - **Assets** include an optimized responsive portrait and self-hosted Space Grotesk, Inter, and JetBrains Mono fonts. Font licenses accompany the files in [public/fonts](public/fonts/).
 - **Content** ships in English at `/`. Spanish is registered for future use. The existing WordPress `/es/` URL still needs a migration decision.
-- **Contact** uses a visible email address and two mail links. Visitors can copy the address if they have no default mail client.
+- **Contact** uses a visible email address, two mail links, and a LinkedIn profile link. Visitors can copy the address if they have no default mail client.
 
 ## Run locally
 

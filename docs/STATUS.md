@@ -4,6 +4,10 @@
 
 David uploaded the Astro build to [Hostinger staging](https://staging.webwithdave.com/). The served homepage matched local build output at the `b6fc5cf` checkpoint. [Production](https://webwithdave.com/) still runs WordPress.
 
+**Local update after staging** — David confirmed Web With Dave 2.0 and Versalo are complete. Both cards now describe the projects and stacks. Versalo links to the verified demo and repository. Diagnostics, build and 13 browser tests passed locally. Refresh staging with the new build before release.
+
+Local contact update — Added LinkedIn alongside email. Diagnostics and build exited 0 and 14/14 local Chromium tests passed. Staging still needs the updated build.
+
 ## Verified
 
 - David approved the homepage visuals, résumé entries, email contact, and production domain. See [decisions D08–D11](DECISIONS.md).

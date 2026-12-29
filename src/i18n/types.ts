@@ -39,13 +39,12 @@ export interface HomeContent {
   projects: {
     eyebrow: string;
     title: string;
-    summary: string;
-    moreNote: string;
     items: Array<{
       name: string;
       status: 'Completed' | 'In Development';
       summary?: string;
       tags?: string[];
+      links?: Array<{ label: string; href: string }>;
     }>;
   };
   experience: {
@@ -69,6 +68,7 @@ export interface HomeContent {
     summary: string;
     action: string;
     email: string;
+    linkedIn: { label: string; href: string };
   };
   footer: {
     role: string;
