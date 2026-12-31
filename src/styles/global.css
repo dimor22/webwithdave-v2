@@ -451,7 +451,7 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: center top;
   border: 1px solid var(--border);
@@ -982,7 +982,7 @@ h1 {
     }
 
     .portrait-frame {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1;
     }
   }
 }

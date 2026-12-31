@@ -85,3 +85,5 @@ Codex refreshed the repository README and release records for the verified stagi
 David confirmed both completed projects. Codex checked the Versalo README and public destinations, updated the cards and tests, and verified the local build.
 
 David supplied his LinkedIn profile. Codex added the inline logo, hover and focus effects, reduced-motion behavior and Chromium coverage.
+
+David supplied the replacement portrait. Codex updated the Astro image widths and narrow-screen crop and verified the build with Chromium.

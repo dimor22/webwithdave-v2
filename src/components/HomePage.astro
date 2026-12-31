@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../assets/david.png';
+import portrait from '../assets/david.jpg';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectCard from './ProjectCard.astro';
 import SectionHeading from './SectionHeading.astro';
@@ -37,7 +37,7 @@ const content = homeContent;
           class="portrait-frame"
           src={portrait}
           alt={content.hero.name}
-          widths={[320, 480, 640, 840, 1254]}
+          widths={[320, 480, 640, 864]}
           sizes="(min-width: 768px) min(34vw, 420px), 100vw"
           loading="eager"
         />
