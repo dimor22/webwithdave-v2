@@ -22,3 +22,45 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: static-site
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-site
+          path: dist
+      - name: Publish tested site to deploy
+        run: |
+          test -s dist/index.html
+          test -s dist/.htaccess
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping this build."
+            exit 0
+          fi
+
+          parent=()
+          if [[ -n "$(git ls-remote origin refs/heads/deploy)" ]]; then
+            git fetch --depth=1 origin refs/heads/deploy
+            parent=(-p FETCH_HEAD)
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/site-index"
+          git --work-tree="$PWD/dist" add -f --all
+          commit=$(git commit-tree "$(git write-tree)" "${parent[@]}" -m "Deploy $GITHUB_SHA")
+          git push origin "$commit:refs/heads/deploy"

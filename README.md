@@ -56,6 +56,9 @@ The [Playwright suite](tests/e2e/homepage.spec.ts) starts a preview of the built
 
 ## Migration and release
 
+On pushes to `main`, GitHub Actions publishes the tested contents of `dist/` (including `.htaccess`) to `deploy`. A failed check leaves the previous build in place. In Hostinger Git, connect `dimor22/webwithdave-v2`, branch `deploy`, source `./`, to the confirmed staging document root. Keep WordPress separate. Verify the deployment history and served homepage after the first sync. Revert a faulty source change on `main` to rebuild the previous version.
+
+
 The [WordPress baseline](docs/evidence/before/README.md) documents eight public URLs and how to repeat the measurements. The [case study](docs/CASE_STUDY.md) records the original Lighthouse scores. Production comparisons are pending.
 
 Builds point canonical links, social images, and the sitemap to `https://webwithdave.com/`. Leave `PUBLIC_SITE_URL` unset or set it to that origin. The same build allows crawling on staging, so restrict access at the host. Follow the [release checklist](docs/RELEASE_CHECKLIST.md) before replacing WordPress.

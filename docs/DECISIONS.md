@@ -16,5 +16,6 @@ Maintain a concise record of material decisions, including rationale, approval s
 | D10 | Accept current homepage visuals (M-01) | David approved the site at c9ae1f8 before the new favicon and social card. | December 28, 2026 |
 | D11 | Use https://webwithdave.com/ with a permanent www redirect | David confirmed the apex domain for Hostinger on December 28. | Approved for configuration only |
 | D12 | Add LinkedIn alongside email | David supplied his public profile and requested an animated logo. Supersedes the email-only restriction in D08. | December 28, 2026 |
+| D13 | Publish validated static builds to a dedicated deploy branch | David approved automatic staging updates from main. Production cutover remains separate. | December 31, 2026 |
 
 For new decisions record the alternatives when relevant, who approved, date or reference, and consequences. Do not mark a proposal approved merely because it is implemented.

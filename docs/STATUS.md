@@ -1,5 +1,7 @@
 # Project status
 
+December 31 automation — Added publication to deploy after main passes CI. An isolated Git index listed only the 19 built files including .htaccess. Verify the first Actions run and Hostinger staging connection before relying on automatic updates.
+
 December 31 local update — Replaced the hero portrait and used a square crop on narrow layouts. `npm run check` and `npm run build` exited 0. Default preview failed (port 4322 occupied). `npm run test:e2e -- --config playwright.photo.config.ts` exited 0 with 14/14 passing using a temporary static server on 4397. Refresh staging from the latest dist.
 
 **December 28, 2026 · Milestone 1 verified on staging. Production cutover pending.**
